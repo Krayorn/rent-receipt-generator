@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Générateur de quittance - local</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Générateur de quittance de loyer</h1>
+
+    <form id="quittance-form" autocomplete="off">
+      <fieldset>
+        <legend>Informations bailleur</legend>
+        <label>
+          Nom du bailleur
+          <input id="bailleur" type="text" required placeholder="Prénom Nom">
+        </label>
+        <label>
+          Adresse du bailleur (pour « Fait à »)
+          <input id="adresse_bailleur" type="text" required placeholder="Ville, Rue...">
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Informations locataire & bien</legend>
+        <label>
+          Nom du locataire
+          <input id="locataire" type="text" required placeholder="Ex : M. Pierre Dupont">
+        </label>
+        <label>
+          Adresse du bien loué
+          <input id="adresse" type="text" required placeholder="Adresse complète du logement">
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Période & paiement</legend>
+        <label>
+          Mois de location
+          <select id="mois" required></select>
+        </label>
+        <label>
+          Année
+          <input id="annee" type="number" min="2000" max="2100" required>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Montants</legend>
+        <label>
+          Loyer (€)
+          <input id="montant_loyer" type="number" step="0.01" min="0" required placeholder="500.00">
+        </label>
+        <label>
+          Charges (€)
+          <input id="montant_charges" type="number" step="0.01" min="0" required value="0.00">
+        </label>
+        <label class="total">
+          Total (€)
+          <input id="montant_total" type="text" readonly>
+        </label>
+      </fieldset>
+
+      <div class="actions">
+        <button id="generer" type="submit">Générer la quittance (PDF)</button>
+        <button id="reset" type="button" class="muted">Réinitialiser</button>
+      </div>
+    </form>
+
+    <footer class="note">
+      <p>Les informations sont enregistrées dans votre navigateur (localStorage) pour faciliter les prochaines quittances. Aucun envoi externe.</p>
+    </footer>
+  </main>
+
+  <!-- jsPDF chargée depuis le CDN (UMD build, version 2.5.1) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/3.0.3/jspdf.umd.min.js" integrity="sha512-+EeCylkt9WHJk5tGJxYdecHOcXFRME7qnbsfeMsdQL6NUPYm2+uGFmyleEqsmVoap/f3dN/sc3BX9t9kHXkHHg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <!-- Ton script principal (à garder tel quel) -->
+  <script src="script.js"></script>
+</body>
+</html>
